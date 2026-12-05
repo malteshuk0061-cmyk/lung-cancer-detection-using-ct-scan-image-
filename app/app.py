@@ -20,6 +20,7 @@ import config
 from src.model import BACKBONES
 from src.predict import predict
 from src.gradcam import overlay
+from src.train import FocalLossFn  # custom loss, needed to load trained models
 
 
 # --------------------------------------------------
@@ -212,7 +213,7 @@ def load(model_path):
 
     _, pre = BACKBONES[backbone]
 
-    return tf.keras.models.load_model(model_path), pre
+    return tf.keras.models.load_model(model_path, custom_objects={"FocalLossFn": FocalLossFn}), pre
 
 
 # --------------------------------------------------

@@ -10,6 +10,7 @@ import tensorflow as tf
 
 import config
 from src.gradcam import grad_cam
+from src.train import FocalLossFn  # custom loss, needed to load trained models
 
 
 def load_image(path_or_bytes, img_size=config.IMG_SIZE):
@@ -45,7 +46,7 @@ if __name__ == "__main__":
     p.add_argument("image")
     p.add_argument("--model", required=True)
     a = p.parse_args()
-    model = tf.keras.models.load_model(a.model)
+    model = tf.keras.models.load_model(a.model, custom_objects={"FocalLossFn": FocalLossFn})
     # the preprocess function depends on the backbone name in the model name
     backbone = next(k for k in BACKBONES if k in a.model)
     _, pre = BACKBONES[backbone]
